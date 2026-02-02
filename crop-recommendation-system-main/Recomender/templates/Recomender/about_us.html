@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Smart Crop Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('data:image/jpeg;base64,...') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            display: inline-block;
+        }
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .project-info {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            width: 80%;
+            max-width: 800px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        .project-info h2 {
+            color: #0ff;
+            margin-bottom: 15px;
+        }
+        .project-info p {
+            font-size: 16px;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            <a href="#">About</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'recommend_crop'%}">Crop Recommend</a>
+                <a href="{% url 'history' %}">History</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}">Signup & Login</a>
+            {% endif %} 
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>About Smart Crop Recommendation System</h1>
+        
+        <div class="project-info">
+            <h2>Project Overview</h2>
+            <p>
+                The <strong>Smart Crop Recommendation System</strong> is an intelligent tool designed to help farmers 
+                make informed decisions about which crops to cultivate based on soil quality, weather patterns, 
+                and environmental factors. Using machine learning algorithms, it analyzes various data points 
+                and provides recommendations that maximize yield and reduce resource wastage.
+            </p>
+            <p>
+                The system is user-friendly and accessible via web or mobile, enabling farmers to input 
+                information about their land and receive instant crop suggestions. It also includes features 
+                like historical crop analysis, soil health tracking, and adaptive recommendations according 
+                to changing climate conditions.
+            </p>
+            <p>
+                By leveraging technology, this system aims to increase agricultural productivity, ensure 
+                sustainable farming practices, and support farmers in achieving better economic outcomes.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
